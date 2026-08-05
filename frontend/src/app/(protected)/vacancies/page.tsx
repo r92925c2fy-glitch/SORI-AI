@@ -1,10 +1,5 @@
-import { ModulePlaceholder } from "@/components/layout/module-placeholder";
+import { redirect } from "next/navigation";
 
-export default function VacanciesPage() {
-  return (
-    <ModulePlaceholder
-      title="Vacancies"
-      description="Create, publish, and manage open positions across your organization."
-    />
-  );
+export default function VacanciesRedirectPage() {
+  redirect("/jobs");
 }

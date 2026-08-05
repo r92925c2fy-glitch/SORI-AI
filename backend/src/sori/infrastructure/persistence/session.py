@@ -17,6 +17,7 @@ def init_engine(database_url: str) -> Engine:
         pool_pre_ping=True,
         pool_size=10,
         max_overflow=20,
+        connect_args={"connect_timeout": 5},
     )
     _session_factory = sessionmaker(
         bind=_engine,

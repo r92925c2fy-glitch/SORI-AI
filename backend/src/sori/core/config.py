@@ -42,9 +42,9 @@ class Settings(BaseSettings):
         alias="DATABASE_URL",
     )
 
-    # CORS
-    cors_origins: list[str] = Field(
-        default=["http://localhost:3000"],
+    # CORS — comma-separated string in .env; validator normalizes to list
+    cors_origins: str | list[str] = Field(
+        default="http://localhost:3000",
         alias="CORS_ORIGINS",
     )
 
@@ -53,13 +53,31 @@ class Settings(BaseSettings):
     docs_url: str = Field(default="/docs", alias="DOCS_URL")
     redoc_url: str = Field(default="/redoc", alias="REDOC_URL")
 
+    # Supabase / Auth
+    supabase_url: str = Field(default="", alias="SUPABASE_URL")
+    supabase_jwt_secret: str = Field(default="", alias="SUPABASE_JWT_SECRET")
+    default_tenant_id: str = Field(default="", alias="DEFAULT_TENANT_ID")
+    dev_user_id: str = Field(
+        default="00000000-0000-0000-0000-000000000001",
+        alias="DEV_USER_ID",
+    )
+
     @field_validator("cors_origins", mode="before")
     @classmethod
-    def parse_cors_origins(cls, value: str | list[str]) -> list[str]:
+    def parse_cors_origins(cls, value: str | list[str] | None) -> list[str]:
         """Accept comma-separated string or list for CORS origins."""
+        if value is None or value == "":
+            return ["http://localhost:3000"]
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        origins = self.cors_origins
+        if isinstance(origins, list):
+            return origins
+        return [o.strip() for o in origins.split(",") if o.strip()]
 
 @lru_cache
 def get_settings() -> Settings:

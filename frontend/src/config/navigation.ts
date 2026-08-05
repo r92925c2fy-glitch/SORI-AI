@@ -23,7 +23,7 @@ export const mainNavigation: NavItem[] = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { title: "CRM", href: "/crm", icon: Building2 },
   { title: "ATS", href: "/ats", icon: ClipboardList },
-  { title: "Vacancies", href: "/vacancies", icon: Briefcase },
+  { title: "Jobs", href: "/jobs", icon: Briefcase },
   { title: "Candidates", href: "/candidates", icon: Users },
   { title: "Pipeline", href: "/pipeline", icon: GitBranch },
   { title: "Interviews", href: "/interviews", icon: Calendar },

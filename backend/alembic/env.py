@@ -11,6 +11,7 @@ from sqlalchemy import engine_from_config, pool
 
 from sori.core.config import settings
 from sori.infrastructure.persistence.base import Base
+from sori.infrastructure.persistence import models  # noqa: F401 — register ORM metadata
 
 config = context.config
 
